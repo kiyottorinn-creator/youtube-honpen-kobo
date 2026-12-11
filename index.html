@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本編工房 — 台本1枚からYouTubeの解説本編を作る見本</title>
+<meta name="description" content="台本テキスト1枚から、図が動く解説本編（横1920x1080）と縦型ショート3本・表紙・チャプター・字幕を書き出す工房の見本。完成した動画と、その場で動く絵コンテ、文字のはみ出し・重なりの点検が触れます。">
+<link rel="stylesheet" href="site.css">
+<body>
+<div class="wrap">
+<header>
+  <h1>台本1枚から、YouTubeの解説本編を作る工房（見本）</h1>
+  <p class="lead">この下の動画は、左に貼ってある台本テキストだけを入力にして書き出したものです。画像生成AIも動画生成AIも有料の編集ソフトも使っていません。</p>
+</header>
+
+<h2>1. 出てきたもの</h2>
+<div class="card">
+  <video src="media/honpen.mp4" controls preload="metadata" poster="media/thumb.png"></video>
+  <p class="cap" id="honpencap">本編（横1920x1080・語りと字幕つき）</p>
+</div>
+<div class="card">
+  <div class="shorts">
+    <div><video src="media/short_1.mp4" controls preload="metadata"></video><p class="cap">ショート1</p></div>
+    <div><video src="media/short_2.mp4" controls preload="metadata"></video><p class="cap">ショート2</p></div>
+    <div><video src="media/short_3.mp4" controls preload="metadata"></video><p class="cap">ショート3</p></div>
+  </div>
+  <p class="cap">縦1080x1920。本編と同じ設計図・同じ語り音声から切り出しているので、言っていることがずれません。</p>
+</div>
+<div class="card">
+  <h3>概要欄に貼るチャプター</h3>
+  <pre id="chapters" style="white-space:pre-wrap;font:13px/1.9 ui-monospace,Menlo,monospace;color:#d7e1f5;margin:0"></pre>
+</div>
+<div class="card"><h3>実測</h3><div class="stat" id="facts"></div><p class="cap">工房の out/make.json（工程ごとの秒数）と out/check.json（25項目の検査）からの転記です。手で打った数字はありません。実行環境は macOS 15 / Node.js v24 / ffmpeg。</p></div>
+<div class="note">見本に出てくるチャンネル名・会社名・工程・数字はすべて架空です。この動画は実際のYouTubeには投稿していません。再生数や登録者の増減は測っていません。</div>
+
+<h2>2. 台本を書き換えてみる</h2>
+<p>左の台本を書き換えて「反映する」を押すと、右の絵がその場で変わります。入力はこのページの中だけで処理していて、外には送りません。</p>
+<div class="card">
+  <textarea id="daihon" spellcheck="false"></textarea>
+  <div class="row"><button id="apply">反映する</button><button id="run" class="ghost">文字のはみ出し・重なりを点検する</button></div>
+  <div id="err"></div>
+  <div class="stat" id="stat"></div>
+  <div id="stagebox" style="margin-top:14px"><div id="stagewrap"><div id="stage"></div></div></div>
+  <div class="row"><input type="range" id="pos" min="0" max="0" value="0"><span class="cap" id="poslabel"></span></div>
+  <div id="check"></div>
+</div>
+
+<h2>3. 書き方</h2>
+<div class="card">
+<p><code># 題:</code> 動画の題。<code># 肩書:</code> 画面の下に出る名前。<code># 色:</code> 標準 / 暖色 / 寒色。</p>
+<p><code>## 章:</code> で章を足します。章の中に <code>図:</code>（リスト / 流れ / 対比 / 手順 / 数字）と、<code>-</code> で始まる項目、<code>語り:</code> で始まる文を並べます。</p>
+<p><b>語り1文が1カット</b>です。文の音声の長さをそのままカットの長さにするので、絵と声がずれません。図の項目は、章の中で語りが進むのに合わせて1つずつ出ます。</p>
+<p>1文は42字までにしてください。字幕が2行で収まらなくなります（点検で止まります）。</p>
+</div>
+
+<footer>
+  <p>この見本ページと、動画を書き出す工房は、台本の読み取り（parse.js）と絵（draw.js）を同じファイルで共有しています。別々に書くと、ここで確かめた結果と出来上がりが食い違うためです。</p>
+  <p>使っている道具: ブラウザ（Chromium）／ ffmpeg ／ macOS 同梱の読み上げ。追加費用はかかりません。Windowsでは未確認です。</p>
+</footer>
+</div>
+<script src="engine/parse.js"></script>
+<script src="engine/draw.js"></script>
+<script src="app.js"></script>
+<script>
+fetch('media/chapters.txt').then(r=>r.text()).then(t=>{document.getElementById('chapters').textContent=t.trim()}).catch(()=>{});
+fetch('media/check.json').then(r=>r.json()).then(j=>{
+  const d=j.honpen; const mm=Math.floor(d.duration/60), ss=Math.round(d.duration%60);
+  document.getElementById('honpencap').textContent =
+    `本編 ${d.width}x${d.height} / ${mm}分${String(ss).padStart(2,'0')}秒 / ${d.size_mb}MB・語りと字幕つき（検査${j.total}項目すべて通過）`;
+}).catch(()=>{});
+</script>

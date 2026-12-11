@@ -1,0 +1,61 @@
+{
+  "made_at": "2026-12-11T09:20:47.509Z",
+  "total_sec": 640.52,
+  "steps": [
+    {
+      "name": "1_plan 台本を設計図に変える",
+      "sec": 0.02
+    },
+    {
+      "name": "2_voice 語りを1文ずつ音にして秒数を決める",
+      "sec": 130.2
+    },
+    {
+      "name": "3_render 本編のコマ画像を書き出す",
+      "sec": 366.35
+    },
+    {
+      "name": "4_build 本編の動画に組み立てる",
+      "sec": 63.02
+    },
+    {
+      "name": "5_shorts 縦型ショート3本を切り出す",
+      "sec": 79.85
+    },
+    {
+      "name": "6_thumb 表紙を作る",
+      "sec": 0.73
+    },
+    {
+      "name": "7_check 出来上がりを測り直す",
+      "sec": 0.35
+    }
+  ],
+  "honpen": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "has_audio": true,
+    "duration": 526.967,
+    "size_mb": 28.07
+  },
+  "shorts": [
+    {
+      "no": 1,
+      "title": "一つ目、任せない工程を名指しする",
+      "duration": 53.58
+    },
+    {
+      "no": 2,
+      "title": "二つ目、入口を一つにする",
+      "duration": 56.8
+    },
+    {
+      "no": 3,
+      "title": "三つ目、やめる条件を先に書く",
+      "duration": 55.95
+    }
+  ],
+  "checks_total": 25,
+  "checks_passed": 25
+}

@@ -1,0 +1,198 @@
+{
+  "checked_at": "2026-12-11T09:20:47.504Z",
+  "honpen": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "has_audio": true,
+    "duration": 526.967,
+    "size_mb": 28.07
+  },
+  "shorts": [
+    {
+      "no": 1,
+      "chapter": 3,
+      "title": "一つ目、任せない工程を名指しする",
+      "cuts": 13,
+      "planned_sec": 53.62,
+      "duration": 53.58,
+      "overflow_frames": 0,
+      "file": "short_1.mp4"
+    },
+    {
+      "no": 2,
+      "chapter": 4,
+      "title": "二つ目、入口を一つにする",
+      "cuts": 13,
+      "planned_sec": 56.84,
+      "duration": 56.8,
+      "overflow_frames": 0,
+      "file": "short_2.mp4"
+    },
+    {
+      "no": 3,
+      "chapter": 5,
+      "title": "三つ目、やめる条件を先に書く",
+      "cuts": 13,
+      "planned_sec": 56,
+      "duration": 55.95,
+      "overflow_frames": 0,
+      "file": "short_3.mp4"
+    }
+  ],
+  "total": 25,
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "本編の横幅が1920",
+      "pass": true,
+      "actual": 1920,
+      "want": 1920
+    },
+    {
+      "name": "本編の高さが1080",
+      "pass": true,
+      "actual": 1080,
+      "want": 1080
+    },
+    {
+      "name": "本編のコマ数が毎秒30",
+      "pass": true,
+      "actual": 30,
+      "want": 30
+    },
+    {
+      "name": "本編に音が入っている",
+      "pass": true,
+      "actual": true,
+      "want": true
+    },
+    {
+      "name": "本編の尺が語りの合計と1秒以内で一致",
+      "pass": true,
+      "actual": "差 0.542秒",
+      "want": "1.000秒以内"
+    },
+    {
+      "name": "本編が8分以上（動画内広告を入れられる長さ）",
+      "pass": true,
+      "actual": "526.967秒",
+      "want": "480秒以上"
+    },
+    {
+      "name": "音が48kHz・2ch",
+      "pass": true,
+      "actual": "48000Hz 2ch",
+      "want": "48000Hz 2ch"
+    },
+    {
+      "name": "ショート1が1080x1920",
+      "pass": true,
+      "actual": "1080x1920",
+      "want": "1080x1920"
+    },
+    {
+      "name": "ショート1が60秒以内",
+      "pass": true,
+      "actual": "53.58秒",
+      "want": "60秒以内"
+    },
+    {
+      "name": "ショート1に音が入っている",
+      "pass": true,
+      "actual": true,
+      "want": true
+    },
+    {
+      "name": "ショート2が1080x1920",
+      "pass": true,
+      "actual": "1080x1920",
+      "want": "1080x1920"
+    },
+    {
+      "name": "ショート2が60秒以内",
+      "pass": true,
+      "actual": "56.802秒",
+      "want": "60秒以内"
+    },
+    {
+      "name": "ショート2に音が入っている",
+      "pass": true,
+      "actual": true,
+      "want": true
+    },
+    {
+      "name": "ショート3が1080x1920",
+      "pass": true,
+      "actual": "1080x1920",
+      "want": "1080x1920"
+    },
+    {
+      "name": "ショート3が60秒以内",
+      "pass": true,
+      "actual": "55.954秒",
+      "want": "60秒以内"
+    },
+    {
+      "name": "ショート3に音が入っている",
+      "pass": true,
+      "actual": true,
+      "want": true
+    },
+    {
+      "name": "表紙が1280x720",
+      "pass": true,
+      "actual": "1280x720",
+      "want": "1280x720"
+    },
+    {
+      "name": "チャプターの行数が章の数と一致",
+      "pass": true,
+      "actual": 8,
+      "want": 8
+    },
+    {
+      "name": "チャプターの1行目が00:00から始まる",
+      "pass": true,
+      "actual": "00:00",
+      "want": "00:00"
+    },
+    {
+      "name": "字幕の数が語りの文の数と一致",
+      "pass": true,
+      "actual": 129,
+      "want": 129
+    },
+    {
+      "name": "字幕1枚が42字以内",
+      "pass": true,
+      "actual": "超過 0件",
+      "want": "0件"
+    },
+    {
+      "name": "本編のコマに文字のはみ出し・重なりがない",
+      "pass": true,
+      "actual": "0コマ",
+      "want": "0コマ"
+    },
+    {
+      "name": "ショート1のコマに文字のはみ出し・重なりがない",
+      "pass": true,
+      "actual": "0コマ",
+      "want": "0コマ"
+    },
+    {
+      "name": "ショート2のコマに文字のはみ出し・重なりがない",
+      "pass": true,
+      "actual": "0コマ",
+      "want": "0コマ"
+    },
+    {
+      "name": "ショート3のコマに文字のはみ出し・重なりがない",
+      "pass": true,
+      "actual": "0コマ",
+      "want": "0コマ"
+    }
+  ]
+}
